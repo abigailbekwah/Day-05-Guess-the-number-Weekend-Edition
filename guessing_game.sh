@@ -1,14 +1,14 @@
 #!/bin/bash
-#this is a guesting game
+#This is a guessing game
 if [[ $# -ne 2 ]]; then
-    echo "Usage:./guessing_game.sh Becky easy"
+    echo "Usage:./guessing_game.sh <name> <easy|normal|hard>"
     exit 1
 fi
 
 name="$1"
 
 if [[ -z $name ]]; then
-    printf "usage: ./intro.sh <name> \n where name is the name of the user playing the game"
+    printf "usage: ./guessing_game.sh <name> <easy|normal|hard>"
     exit 1
 fi
 
@@ -29,7 +29,7 @@ if [[ "$level" == "easy" ]]; then
 fi
 
     echo "=========================================="
-    printf '..%s..'"Hi $name, welcome to our guesting game. Please identify the level you will like to play"
+    printf '..%s..'"Hi $name, welcome to our guessing game. Please identify the level you will like to play"
 
     echo "player: $name"
     echo "level: $level"
@@ -56,8 +56,6 @@ fi
         echo "=================================================="
 
         read -r -p "Select an option [1-5]: " choice 
-
-        echo "DEBUG: Current level is $level"
         
         case $choice in
         1)
@@ -115,7 +113,7 @@ fi
 
             if [[ -s game_history.txt ]]; then
                awk -F'|' 'NF == 6 {
-                    printf "Player: %s | Level: %s | Attempts: %s | Time: %s seconds\n", $1, $2, $5, $6
+                printf "Player: %s | Level: %s | Attempts: %s | Time: %s seconds\n", $1, $2, $5, $6
                 }' game_history.txt
             else
                 echo "No game history found."
