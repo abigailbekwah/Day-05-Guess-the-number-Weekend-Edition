@@ -7,8 +7,6 @@ if [[ -z $name ]]; then
     exit 1
 fi
 
-
-number=$((RANDOM  % 100 + 1))
 guess=-1
 count=0
 
@@ -52,7 +50,7 @@ fi
         echo "5. Exit"
         echo "=================================================="
 
-        read -p "Select an option [1-5]: " choice 
+        read -r -p "Select an option [1-5]: " choice 
 
         case $choice in
         1)
@@ -66,7 +64,7 @@ fi
             count=0
 
             while [[ $guess -ne $number ]]; do
-                read -p "Guess a number between 1 and $max: " guess
+                read -r -p "Guess a number between 1 and $max: " guess
 
                 count=$((count + 1))
 
@@ -89,7 +87,7 @@ fi
             echo "$name|$level|$start_time|$end_time|$count|$duration" >> game_history.txt
             echo "Game saved to game_history.txt"
             
-            read -p "Press Enter to return to the menu..."
+            read -r -p "Press Enter to return to the menu..."
             ;;
         2)
             echo "========== LEADERBOARD =========="
@@ -102,7 +100,7 @@ fi
                 echo "No game history found."
             fi
 
-            read -p "Press Enter to return to menu..."
+            read -r -p "Press Enter to return to menu..."
             ;;
             
         3)
@@ -114,7 +112,7 @@ fi
                 echo "No game history found."
             fi
 
-            read -p "Press Enter to return to menu..."
+            read -r -p "Press Enter to return to menu..."
             ;;
         4)
             echo "========== PERSONAL BEST =========="
@@ -131,7 +129,7 @@ fi
                 echo "No valid game history found for $level level."
             fi
 
-            read -p "Press Enter to return to menu..."
+            read -r -p "Press Enter to return to menu..."
             ;;
             
         5)
