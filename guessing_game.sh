@@ -1,5 +1,10 @@
 #!/bin/bash
 #this is a guesting game
+if [[ $# -ne 2 ]]; then
+    echo "Usage:./guessing_game.sh Becky easy"
+    exit 1
+fi
+
 name="$1"
 
 if [[ -z $name ]]; then
@@ -52,6 +57,8 @@ fi
 
         read -r -p "Select an option [1-5]: " choice 
 
+        echo "DEBUG: Current level is $level"
+        
         case $choice in
         1)
             echo "Starting game..."
@@ -93,9 +100,9 @@ fi
             echo "========== LEADERBOARD =========="
 
             if [[ -s game_history.txt ]]; then
-                awk -F'|' 'NF == 6 && $5 ~ /^[0-9]+$/ {
+                awk -F'|' -v lvl="$level" 'NF == 6 && $2 == lvl && $5 ~ /^[0-9]+$/ {
                     print $5, $1, $2
-                }' game_history.txt | sort -n
+                }' game_history.txt | sort -n | head -5
             else
                 echo "No game history found."
             fi
@@ -107,7 +114,9 @@ fi
             echo "========== GAME HISTORY =========="
 
             if [[ -s game_history.txt ]]; then
-                cat game_history.txt
+               awk -F'|' 'NF == 6 {
+                    printf "Player: %s | Level: %s | Attempts: %s | Time: %s seconds\n", $1, $2, $5, $6
+                }' game_history.txt
             else
                 echo "No game history found."
             fi
@@ -131,8 +140,26 @@ fi
 
             read -r -p "Press Enter to return to menu..."
             ;;
-            
         5)
+            echo "=============DELETE MY HISTORY==========="
+            read -r -p "Are you sure you want to delete your history?(y/n): " confirm
+            confirm="${confirm,,}"
+            
+            if [[ "$confirm" == "y" ]]; then
+                echo "Deleting your history..."
+                temp_file=$(mktemp)
+                awk -F'|' -v player="$name" '$1 != player' game_history.txt > "$temp_file"
+                mv "$temp_file" game_history.txt
+                echo "Your history has been deleted."
+            elif [[ "$confirm" == "n" ]]; then
+                echo "Deletion cancelled."
+            else
+                echo "Invalid choice. Please enter y or n."
+            fi
+
+            ;;
+            
+        6)
             echo "Goodbye"
             exit 0
             ;;
