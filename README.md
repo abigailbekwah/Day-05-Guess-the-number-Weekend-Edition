@@ -18,13 +18,13 @@ There is this guessing game from day 3 and the whole batch has been playing it. 
 ## Tech stack
 
 - Bash
-- Linux command line
+- Linux command-line
 - Text-file data storage  
-- Git & Github
+- Git & GitHub
 
 ## screenshot
 
-![bash script] [text] (Screenshot From 2026-12-10 23-46-14.png)
+![bash script] [text] (<Screenshot From 2026-12-11 09-17-10.png>)
 
 ## Features​
 
