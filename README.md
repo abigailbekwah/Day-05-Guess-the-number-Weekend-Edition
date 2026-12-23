@@ -4,7 +4,7 @@ A number guessing game built with bash
 
 ## Problem_Statement​
 
-There is this guessing game from day 3 and the whole batch has been playing it. Now the players are asking for more. Those who have experience are bored and want a harder game, while the beginners want an easier one. The leaderboard is unfair: One player wants to start again with a clean record. And last week someone edited the games file by hand and broke it. This weekend you ship the version that fixes all of that.
+There is this guessing game from day 3 and the whole batch has been playing it. Now the players want more. Those who have experienced are bored and want a harder game, while the beginners want an easier one. The leaderboard is unfair: a player wants to start again with a clean record.So, the game helps them to get a clean record.
 
 ## 📌 Project Goals​
 
